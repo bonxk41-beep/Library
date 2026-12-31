@@ -1,0 +1,318 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local FONT_SCRIPT_MEWAH = Font.new(
+	"rbxasset://fonts/families/Kalam.json",
+	Enum.FontWeight.Bold,
+	Enum.FontStyle.Italic
+)
+
+local function hiasTeksScript(label, teks, ukuranStroke)
+	label.RichText = false
+	label.FontFace = FONT_SCRIPT_MEWAH
+	label.Text = teks
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.TextStrokeTransparency = 1
+	label.TextScaled = true
+
+	local textGrad = Instance.new("UIGradient")
+	textGrad.Rotation = 90
+	textGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 253, 240)),
+		ColorSequenceKeypoint.new(0.55, Color3.fromRGB(224, 255, 240)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(132, 238, 194)),
+	})
+	textGrad.Parent = label
+
+	local textStroke = Instance.new("UIStroke")
+	textStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+	textStroke.Thickness = ukuranStroke or 1.8
+	textStroke.Color = Color3.fromRGB(2, 46, 32)
+	textStroke.Transparency = 0.25
+	textStroke.Parent = label
+
+	local bayanganTeks = Instance.new("TextLabel")
+	bayanganTeks.Name = "BayanganTeks"
+	bayanganTeks.AnchorPoint = label.AnchorPoint
+	bayanganTeks.Size = label.Size
+	bayanganTeks.Position = label.Position + UDim2.new(0, 2, 0, 3)
+	bayanganTeks.BackgroundTransparency = 1
+	bayanganTeks.FontFace = FONT_SCRIPT_MEWAH
+	bayanganTeks.Text = teks
+	bayanganTeks.TextColor3 = Color3.fromRGB(1, 24, 16)
+	bayanganTeks.TextTransparency = 0.48
+	bayanganTeks.TextScaled = true
+	bayanganTeks.Active = false
+	bayanganTeks.ZIndex = math.max(1, label.ZIndex - 1)
+	bayanganTeks.Parent = label.Parent
+end
+
+local function tambahKilapHijau(target, lebarPita, jedaDetik)
+	local shine = Instance.new("Frame")
+	shine.Name = "KilapHijau"
+	shine.AnchorPoint = Vector2.new(0.5, 0.5)
+	shine.Position = UDim2.new(-0.35, 0, 0.5, 0)
+	shine.Size = UDim2.new(lebarPita, 0, 2.2, 0)
+	shine.Rotation = 25
+	shine.BackgroundColor3 = Color3.fromRGB(115, 255, 195)
+	shine.BackgroundTransparency = 0.35
+	shine.BorderSizePixel = 0
+	shine.Active = false
+	shine.ZIndex = target.ZIndex + 2
+	shine.Parent = target
+
+	local shineGrad = Instance.new("UIGradient")
+	shineGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 220, 148)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(185, 255, 222)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(32, 220, 148)),
+	})
+	shineGrad.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.5, 0.15),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	shineGrad.Parent = shine
+
+	task.spawn(function()
+		local tweenInfo = TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		while target.Parent do
+			shine.Position = UDim2.new(-0.35, 0, 0.5, 0)
+			local tween = TweenService:Create(shine, tweenInfo, {
+				Position = UDim2.new(1.35, 0, 0.5, 0),
+			})
+			tween:Play()
+			task.wait(jedaDetik)
+		end
+	end)
+end
+
+local function hiasTombol(tombol, radiusSudut, teks)
+	tombol.ClipsDescendants = true
+	tombol.BorderSizePixel = 0
+	tombol.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	tombol.Text = ""
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radiusSudut or 10)
+	corner.Parent = tombol
+
+	local surfaceGrad = Instance.new("UIGradient")
+	surfaceGrad.Rotation = 35
+	surfaceGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(110, 255, 198)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(16, 185, 129)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(4, 88, 63)),
+	})
+	surfaceGrad.Parent = tombol
+
+	local stroke = Instance.new("UIStroke")
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Thickness = 2
+	stroke.Color = Color3.fromRGB(190, 255, 224)
+	stroke.Parent = tombol
+
+	local strokeGrad = Instance.new("UIGradient")
+	strokeGrad.Rotation = 40
+	strokeGrad.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.05),
+		NumberSequenceKeypoint.new(0.35, 0.45),
+		NumberSequenceKeypoint.new(1, 0.85),
+	})
+	strokeGrad.Parent = stroke
+
+	local sunGlow = Instance.new("Frame")
+	sunGlow.Name = "CahayaKiriAtas"
+	sunGlow.AnchorPoint = Vector2.new(0.5, 0.5)
+	sunGlow.Position = UDim2.new(0.12, 0, 0.1, 0)
+	sunGlow.Size = UDim2.new(0.75, 0, 1.5, 0)
+	sunGlow.BackgroundColor3 = Color3.fromRGB(255, 248, 214)
+	sunGlow.BackgroundTransparency = 0.28
+	sunGlow.BorderSizePixel = 0
+	sunGlow.Active = false
+	sunGlow.ZIndex = tombol.ZIndex + 1
+	sunGlow.Parent = tombol
+
+	local glowCorner = Instance.new("UICorner")
+	glowCorner.CornerRadius = UDim.new(1, 0)
+	glowCorner.Parent = sunGlow
+
+	local glowGrad = Instance.new("UIGradient")
+	glowGrad.Rotation = 45
+	glowGrad.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(0.45, 0.65),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	glowGrad.Parent = sunGlow
+
+	tambahKilapHijau(tombol, 0.3, 3.0)
+
+	local labelTombol = Instance.new("TextLabel")
+	labelTombol.Name = "LabelScript"
+	labelTombol.AnchorPoint = Vector2.new(0.5, 0.5)
+	labelTombol.Position = UDim2.new(0.5, 0, 0.5, 0)
+	labelTombol.Size = UDim2.new(0.84, 0, 0.72, 0)
+	labelTombol.BackgroundTransparency = 1
+	labelTombol.Active = false
+	labelTombol.ZIndex = tombol.ZIndex + 4
+	labelTombol.Parent = tombol
+	hiasTeksScript(labelTombol, teks, 1.5)
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MenuUtamaUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Name = "TombolMenu"
+toggleBtn.Size = UDim2.new(0.24, 0, 0.09, 0)
+toggleBtn.Position = UDim2.new(0.03, 0, 0.45, 0)
+toggleBtn.ZIndex = 2
+toggleBtn.Parent = screenGui
+hiasTombol(toggleBtn, 10, "Buka Menu")
+
+local panel = Instance.new("Frame")
+panel.Name = "PanelMenu"
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+panel.Position = UDim2.new(0.5, 0, 0.5, 0)
+panel.Size = UDim2.new(0.65, 0, 0.45, 0)
+panel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+panel.BorderSizePixel = 0
+panel.ClipsDescendants = true
+panel.Visible = false
+panel.ZIndex = 2
+panel.Parent = screenGui
+
+local panelCorner = Instance.new("UICorner")
+panelCorner.CornerRadius = UDim.new(0, 14)
+panelCorner.Parent = panel
+
+local panelGrad = Instance.new("UIGradient")
+panelGrad.Rotation = 35
+panelGrad.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(24, 152, 108)),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(8, 96, 68)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(3, 46, 34)),
+})
+panelGrad.Parent = panel
+
+local panelStroke = Instance.new("UIStroke")
+panelStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+panelStroke.Thickness = 2.5
+panelStroke.Color = Color3.fromRGB(165, 255, 218)
+panelStroke.Parent = panel
+
+local panelStrokeGrad = Instance.new("UIGradient")
+panelStrokeGrad.Rotation = 40
+panelStrokeGrad.Transparency = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 0.05),
+	NumberSequenceKeypoint.new(0.45, 0.5),
+	NumberSequenceKeypoint.new(1, 0.85),
+})
+panelStrokeGrad.Parent = panelStroke
+
+local innerRim = Instance.new("Frame")
+innerRim.Name = "BingkaiDalam"
+innerRim.AnchorPoint = Vector2.new(0.5, 0.5)
+innerRim.Position = UDim2.new(0.5, 0, 0.5, 0)
+innerRim.Size = UDim2.new(1, -10, 1, -10)
+innerRim.BackgroundTransparency = 1
+innerRim.Active = false
+innerRim.ZIndex = 3
+innerRim.Parent = panel
+
+local innerCorner = Instance.new("UICorner")
+innerCorner.CornerRadius = UDim.new(0, 10)
+innerCorner.Parent = innerRim
+
+local innerStroke = Instance.new("UIStroke")
+innerStroke.Thickness = 1
+innerStroke.Color = Color3.fromRGB(205, 255, 234)
+innerStroke.Transparency = 0.55
+innerStroke.Parent = innerRim
+
+local panelGlow = Instance.new("Frame")
+panelGlow.Name = "CahayaPanel"
+panelGlow.AnchorPoint = Vector2.new(0.5, 0.5)
+panelGlow.Position = UDim2.new(0.1, 0, 0.08, 0)
+panelGlow.Size = UDim2.new(0.7, 0, 1.1, 0)
+panelGlow.BackgroundColor3 = Color3.fromRGB(255, 248, 214)
+panelGlow.BackgroundTransparency = 0.55
+panelGlow.BorderSizePixel = 0
+panelGlow.Active = false
+panelGlow.ZIndex = 3
+panelGlow.Parent = panel
+
+local panelGlowCorner = Instance.new("UICorner")
+panelGlowCorner.CornerRadius = UDim.new(1, 0)
+panelGlowCorner.Parent = panelGlow
+
+local panelGlowGrad = Instance.new("UIGradient")
+panelGlowGrad.Rotation = 45
+panelGlowGrad.Transparency = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 0.15),
+	NumberSequenceKeypoint.new(0.45, 0.7),
+	NumberSequenceKeypoint.new(1, 1),
+})
+panelGlowGrad.Parent = panelGlow
+
+local shadow = Instance.new("Frame")
+shadow.Name = "BayanganPanel"
+shadow.AnchorPoint = panel.AnchorPoint
+shadow.Size = panel.Size
+shadow.Position = panel.Position + UDim2.new(0, 6, 0, 8)
+shadow.BackgroundColor3 = Color3.fromRGB(2, 18, 12)
+shadow.BackgroundTransparency = 0.5
+shadow.BorderSizePixel = 0
+shadow.Visible = panel.Visible
+shadow.ZIndex = 1
+shadow.Parent = screenGui
+
+local shadowCorner = Instance.new("UICorner")
+shadowCorner.CornerRadius = UDim.new(0, 14)
+shadowCorner.Parent = shadow
+
+panel:GetPropertyChangedSignal("Position"):Connect(function()
+	shadow.Position = panel.Position + UDim2.new(0, 6, 0, 8)
+end)
+panel:GetPropertyChangedSignal("Visible"):Connect(function()
+	shadow.Visible = panel.Visible
+end)
+
+local drag = Instance.new("UIDragDetector")
+drag.BoundingUI = screenGui
+drag.Parent = panel
+
+tambahKilapHijau(panel, 0.24, 3.8)
+
+local title = Instance.new("TextLabel")
+title.Name = "JudulMenu"
+title.AnchorPoint = Vector2.new(0.5, 0)
+title.Size = UDim2.new(0.82, 0, 0.28, 0)
+title.Position = UDim2.new(0.5, 0, 0.1, 0)
+title.BackgroundTransparency = 1
+title.ZIndex = 6
+title.Parent = panel
+hiasTeksScript(title, "Menu Utama", 2.0)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Name = "TombolTutup"
+closeBtn.AnchorPoint = Vector2.new(0.5, 0)
+closeBtn.Size = UDim2.new(0.48, 0, 0.22, 0)
+closeBtn.Position = UDim2.new(0.5, 0, 0.65, 0)
+closeBtn.ZIndex = 5
+closeBtn.Parent = panel
+hiasTombol(closeBtn, 10, "Tutup Panel")
+
+toggleBtn.Activated:Connect(function()
+	panel.Visible = not panel.Visible
+end)
+
+closeBtn.Activated:Connect(function()
+	panel.Visible = false
+end)
