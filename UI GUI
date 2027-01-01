@@ -551,4 +551,4 @@ function ZamrudUI.buatMenu(judulMenu, teksTombolBuka)
 	return menu
 end
 
-return Library
+return ZamrudUI
